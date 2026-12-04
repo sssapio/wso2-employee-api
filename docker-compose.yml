@@ -1,0 +1,24 @@
+
+services:
+  employee-api:
+    build:
+      context: ./backend
+    container_name: employee-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  wso2am:
+    image: wso2/wso2am:4.4.0
+    container_name: wso2am
+    ports:
+      - "9443:9443"
+      - "8243:8243"
+    depends_on:
+      - employee-api
+    volumes:
+      - wso2am-data:/home/wso2carbon/wso2am-4.4.0/repository
+    restart: unless-stopped
+
+volumes:
+  wso2am-data:
