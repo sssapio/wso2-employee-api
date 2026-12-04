@@ -122,6 +122,22 @@ Gateway base URL:
 
     https://localhost:8243/employees/1.0.0
 
+### WSO2 Configuration Notes
+
+Docker Compose starts the FastAPI backend and WSO2 API Manager containers.
+
+The EmployeeManagementAPI was configured manually through the WSO2 Publisher Portal. To reproduce the gateway setup on a fresh environment:
+
+1. Start the services using Docker Compose.
+2. Open the WSO2 Publisher Portal.
+3. Create an API named EmployeeManagementAPI.
+4. Configure the backend URL as http://employee-api:8000.
+5. Configure the GET resources for /employees and /employees/{employee_id}.
+6. Deploy and publish the API.
+7. Subscribe to the API through the Developer Portal.
+8. Generate an OAuth2 access token and use it as a Bearer token when testing the gateway.
+
+Note: The API configuration and subscription are not automatically provisioned by Docker Compose.
 ### Gateway Endpoints
 
 | Method | Gateway Endpoint |
